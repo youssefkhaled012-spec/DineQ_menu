@@ -1,0 +1,228 @@
+.detail-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface-color);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 210;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform var(--transition-fast);
+}
+
+.close-btn:active {
+    transform: scale(0.9);
+}
+
+.detail-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    background: var(--secondary-color);
+}
+
+.detail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ar-actions {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.ar-btn {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: var(--radius-full);
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.ar-btn:active {
+    transform: scale(0.95);
+}
+
+.ar-btn.primary {
+    background: var(--primary-color);
+    color: var(--text-inverse);
+}
+
+.detail-body {
+    padding: 1.75rem;
+    flex: 1;
+    background: var(--surface-color);
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    margin-top: -2rem;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.detail-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.detail-price {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
+.detail-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.detail-section {
+    margin-bottom: 1.75rem;
+}
+
+.detail-section h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+.request-input {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    font-family: var(--font-family);
+    font-size: 0.9rem;
+    resize: vertical;
+    min-height: 100px;
+    background: var(--background-color);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.request-input:focus {
+    outline: none;
+    border-color: #cbd5e1;
+    box-shadow: var(--shadow-sm);
+}
+
+.detail-footer {
+    padding: 1.5rem 1.75rem;
+    background: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    z-index: 20;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--background-color);
+    border-radius: var(--radius-full);
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+}
+
+.qty-controls button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    padding: 0.25rem;
+    border-radius: 50%;
+    transition: background var(--transition-fast);
+}
+
+.qty-controls button:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+.qty-controls span {
+    font-weight: 600;
+    width: 20px;
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+.add-to-cart-btn {
+    flex: 1;
+    background: var(--primary-color);
+    color: var(--text-inverse);
+    border: none;
+    padding: 1.1rem;
+    border-radius: var(--radius-full);
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.add-to-cart-btn:hover {
+    background: #1e293b;
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.98);
+}
